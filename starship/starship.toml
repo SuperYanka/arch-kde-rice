@@ -1,0 +1,183 @@
+add_newline = true
+palette = "cyberpunk"
+command_timeout = 1500
+
+format = """
+[╭]($style_frame)$os[](fg:seg_user)$username[](fg:seg_user bg:seg_dir)$directory\
+[](fg:seg_dir bg:seg_git)$git_branch$git_status\
+[](fg:seg_git bg:seg_lang)$c$elixir$elm$golang$gradle$haskell$java$julia$nodejs$nim$rust$scala$python\
+[](fg:seg_lang bg:seg_dock)$docker_context\
+[](fg:seg_dock bg:seg_time)[ $time ](bg:seg_time fg:#e6faff)[](fg:seg_time)
+[│]($style_frame)    $custom
+[╰]($style_frame) $character
+"""
+
+# ——— Палитра киберпанка (согласована с kitty) ———
+[palettes.cyberpunk]
+bg       = "#0a0a1a"
+fg       = "#e0e0e0"
+frame    = "#3a3a55"
+
+cyan     = "#00ffe1"   # неон-бирюза
+blue     = "#66ccff"   # неон-голубой
+violet   = "#d580ff"   # фиолет
+pink     = "#ff4da6"   # неон-розовый
+muted    = "#1a1a2f"   # приглушённый
+
+seg_user = "#00ffe1"   # порядок «пилюлек»
+seg_dir  = "#66ccff"
+seg_git  = "#d580ff"
+seg_lang = "#ff4da6"
+seg_dock = "#00ffe1"
+seg_time = "#3a3a55"
+
+style_frame = "fg:frame"
+
+
+# ==== Символ приглашения ====
+[character]
+success_symbol = "[➤](bold fg:cyan)"
+error_symbol   = "[✗](bold fg:pink)"
+vicmd_symbol   = "[V](bold fg:blue)"
+
+# ==== OS (значок Arch первым) ====
+[os]
+disabled = false
+format = "[  ](bold fg:cyan)"  # значок Arch из Nerd Fonts
+# ——— Пользователь ———
+[username]
+show_always = true
+style_user = "bg:seg_user fg:bg"
+style_root = "bg:seg_user fg:pink"
+format = "[ $user ]($style)"
+
+# ——— Путь ———
+[directory]
+style = "bg:seg_dir fg:bg"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+
+# ==== Git ====
+[git_branch]
+symbol = ""
+style = "bg:seg_git fg:bg"
+format = '[ $symbol $branch ]($style)'
+
+[git_status]
+style = "bg:seg_git fg:bg"
+format = '[$all_status$ahead_behind ]($style)'
+
+# ==== Языки/сборщики ====
+[c]
+symbol = " "
+style = "bg:seg_lang fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[cpp]
+symbol = " "
+style = "bg:seg_lang fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[docker_context]
+symbol = " "
+style = "bg:seg_dock fg:bg"
+format = '[ $symbol $context ]($style)'
+
+[elixir]
+symbol = " "
+style = "bg:seg_lang fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[elm]
+symbol = " "
+style = "bg:seg_lang fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[golang]
+symbol = " "
+style = "bg:seg_lang fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[gradle]
+style = "bg:seg_lang fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[haskell]
+symbol = " "
+style = "bg:seg_lang fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[java]
+symbol = " "
+style = "bg:seg_lang fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[julia]
+symbol = " "
+style = "bg:seg_lang fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:seg_lang fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[nim]
+symbol = "󰆥 "
+style = "bg:seg_lang fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[rust]
+symbol = ""
+style = "bg:seg_lang fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[scala]
+symbol = " "
+style = "bg:seg_lang fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[python]
+symbol = "🐍 "
+style = "bg:seg_lang fg:bg"
+format = '[ $symbol($virtualenv) ]($style)'
+pyenv_version_name = false
+python_binary = "python3"
+
+
+
+# ==== Время (с сердечком ♥) ====
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:seg_time fg:#e6faff"
+format = "  $time"
+
+
+# ==== Длительность команды ====
+[cmd_duration]
+min_time = 150
+style = "fg:pink"
+format = "[⏱ $duration]($style) "
+
+# ——— Погода: иконка + температура ———
+[custom.weather]
+command = "~/.local/bin/weather_now.sh"
+when = "bash -lc 'command -v curl >/dev/null'"
+style = "fg:#e6faff"
+format = "[ $output ]($style)"
+
+
+# ——— CPU с динамической подсветкой ———
+[custom.cpu]
+command = "~/.local/bin/cpu_temp_color.sh"
+when = "bash -lc 'command -v sensors >/dev/null'"
+style = ""  # цвет текста задаёт сам скрипт ANSI-кодом
+format = "[ $output ]($style)"
