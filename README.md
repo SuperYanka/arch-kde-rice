@@ -94,12 +94,20 @@ arch-kde-rice/
 
 ```bash
 git clone https://github.com/SuperYanka/arch-kde-rice.git
-cd arch-kde-rice
+cd arch-kde-ri ce
 chmod +x install.sh
 ./install.sh
 ```
 
-
 ## 📜 License
 - Code and configs: [MIT License](./LICENSE)
 - Artwork (screenshots, `fastfetch/logo.png`): [CC BY-NC 4.0](./LICENSE-art.md)
+
+
+***
+
+##  💜 Aesthetic 💜
+
+<p align="center">
+  <img src="screenshots/arch_socks.jpg" alt="Arch + fishnets aesthetic" width="600">
+</p>
